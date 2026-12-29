@@ -26,7 +26,7 @@
   "dependencies": {
     "qrcode-terminal": "0.12.0",
     "tweetnacl": "1.0.3",
-    "ws": "8.18.3"
+    "ws": "8.23.0"
   },
   "repository": {
     "type": "git",
@@ -43,5 +43,8 @@
     "mobile",
     "pairing",
     "e2ee"
-  ]
+  ],
+  "overrides": {
+    "ws@8": "$ws"
+  }
 }
