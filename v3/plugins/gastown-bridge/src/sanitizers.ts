@@ -516,8 +516,12 @@ function sanitizePath(value: string): string {
   let result = sanitizeString(value, 256);
 
   // Remove path traversal sequences
-  result = result.replace(/\.\.\//g, '');
-  result = result.replace(/\.\.\\/g, '');
+  let previous = '';
+  while (previous !== result) {
+    previous = result;
+    result = result.replace(/\.\.\//g, '');
+    result = result.replace(/\.\.\\/g, '');
+  }
 
   // Remove leading slashes that could be absolute paths
   result = result.replace(/^[\/\\]+/, '');

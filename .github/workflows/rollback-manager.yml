@@ -38,6 +38,10 @@ env:
   CRITICAL_FAILURE_THRESHOLD: 3
   MONITORING_WINDOW_MINUTES: 15
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   # Detect failure conditions
   failure-detection:
@@ -281,6 +285,8 @@ jobs:
   execute-rollback:
     name: 🔄 Execute Rollback
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     needs: [failure-detection, pre-rollback-validation]
     if: needs.pre-rollback-validation.outputs.validation-passed == 'true' && (needs.failure-detection.outputs.failure-severity == 'high' || github.event.inputs.emergency_mode == 'true' || github.event_name == 'workflow_dispatch')
     environment: 
@@ -421,7 +427,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
 
       - name: Install dependencies
         run: npm ci --legacy-peer-deps

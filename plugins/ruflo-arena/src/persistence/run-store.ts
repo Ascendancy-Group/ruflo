@@ -21,10 +21,7 @@ let counter = 0;
 
 /** Generate a run id. Uses crypto.randomUUID when available, else a monotonic fallback. */
 export function newRunId(kind: RunKind): string {
-  const uuid =
-    typeof globalThis.crypto?.randomUUID === 'function'
-      ? globalThis.crypto.randomUUID().slice(0, 8)
-      : `${(counter++).toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`;
+  const uuid = globalThis.crypto.randomUUID().slice(0, 8);
   return `${kind}-${uuid}`;
 }
 

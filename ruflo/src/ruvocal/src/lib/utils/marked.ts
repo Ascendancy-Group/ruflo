@@ -249,7 +249,8 @@ function sanitizeHref(href?: string | null): string | undefined {
 	if (!href) return undefined;
 	const trimmed = href.trim();
 	const lower = trimmed.toLowerCase();
-	if (lower.startsWith("javascript:") || lower.startsWith("data:text/html")) {
+	const scheme = lower.replace(/[\u0000-\u0020]+/g, "");
+	if (scheme.startsWith("javascript:") || scheme.startsWith("vbscript:") || scheme.startsWith("data:")) {
 		return undefined;
 	}
 	return trimmed.replace(/>$/, "");

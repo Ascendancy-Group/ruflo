@@ -216,7 +216,7 @@ export class HttpTransport extends EventEmitter implements ITransport {
     }
 
     this.app.use(helmet({
-      contentSecurityPolicy: false,
+      contentSecurityPolicy: true,
     }));
 
     if (this.config.corsEnabled !== false) {

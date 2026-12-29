@@ -211,14 +211,14 @@ export class HttpTransport extends EventEmitter implements ITransport {
   private setupMiddleware(): void {
     // Security headers
     this.app.use(helmet({
-      contentSecurityPolicy: false, // Allow for flexibility
+      contentSecurityPolicy: true
     }));
 
     // CORS
     if (this.config.corsEnabled !== false) {
       this.app.use(cors({
-        origin: this.config.corsOrigins || '*',
-        credentials: true,
+        origin: this.config.corsOrigins && this.config.corsOrigins !== '*' ? this.config.corsOrigins : false,
+        credentials: Boolean(this.config.corsOrigins && this.config.corsOrigins !== '*'),
         maxAge: 86400,
       }));
     }

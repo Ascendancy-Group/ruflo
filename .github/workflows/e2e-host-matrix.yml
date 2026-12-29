@@ -18,6 +18,9 @@ on:
     - cron: '23 5 * * 1'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   keyless:
     name: e2e host matrix (keyless)

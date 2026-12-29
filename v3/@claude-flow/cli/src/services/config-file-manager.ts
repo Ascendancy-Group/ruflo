@@ -275,6 +275,9 @@ function getNestedValue(obj: Record<string, unknown>, key: string): unknown {
 /** Set a nested value by dot-separated key */
 function setNestedValue(obj: Record<string, unknown>, key: string, value: unknown): void {
   const parts = key.split('.');
+  if (parts.some((part) => part === '__proto__' || part === 'constructor' || part === 'prototype')) {
+    return;
+  }
   let current: Record<string, unknown> = obj;
   for (let i = 0; i < parts.length - 1; i++) {
     const part = parts[i];

@@ -242,7 +242,7 @@ export class HttpTransport extends EventEmitter implements ITransport {
 
     // Security headers
     this.app.use(helmet({
-      contentSecurityPolicy: false, // Allow for flexibility
+      contentSecurityPolicy: true
     }));
 
     // CORS - Secure defaults (no wildcard in production)
