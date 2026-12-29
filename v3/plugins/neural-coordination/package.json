@@ -68,7 +68,7 @@
     "@types/node": "^20.10.0",
     "rimraf": "^5.0.5",
     "typescript": "^5.3.0",
-    "vitest": "^4.1.0"
+    "vitest": "^4.1.11"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -77,8 +77,13 @@
     "access": "public",
     "tag": "v3alpha"
   },
-  "homepage": "https://ruv.io",
   "bugs": {
     "url": "https://github.com/ruvnet/ruflo/issues"
+  },
+  "overrides": {
+    "vite@8": "^8.3.7",
+    "cross-spawn@7": "^7.1.1",
+    "minimatch@9": "^11.0.10",
+    "brace-expansion@2": "^2.1.7"
   }
 }
