@@ -283,6 +283,9 @@ env:
   NODE_VERSION: '20'
   PNPM_VERSION: '8'
 
+permissions:
+  contents: read
+
 jobs:
   # #2267 + #2257 regression guards — fast, no install, run first so any
   # YAML or router regression is caught at PR-time, not at scheduled cron.
@@ -868,6 +871,9 @@ jobs:
     #
     # https://github.com/actions/dependency-review-action
     name: Dependency review (#2046)
+    permissions:
+      contents: read
+      pull-requests: write  # comment-summary-in-pr posts on the pull request
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
 

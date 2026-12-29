@@ -38,6 +38,9 @@ env:
   CRITICAL_FAILURE_THRESHOLD: 3
   MONITORING_WINDOW_MINUTES: 15
 
+permissions:
+  contents: read
+
 jobs:
   # Detect failure conditions
   failure-detection:
@@ -280,6 +283,8 @@ jobs:
   # Execute rollback
   execute-rollback:
     name: 🔄 Execute Rollback
+    permissions:
+      contents: write  # pushes the rollback commit and tag
     runs-on: ubuntu-latest
     needs: [failure-detection, pre-rollback-validation]
     if: needs.pre-rollback-validation.outputs.validation-passed == 'true' && (needs.failure-detection.outputs.failure-severity == 'high' || github.event.inputs.emergency_mode == 'true' || github.event_name == 'workflow_dispatch')
@@ -408,6 +413,9 @@ jobs:
   # Post-rollback verification
   post-rollback-verification:
     name: ✅ Post-Rollback Verification
+    permissions:
+      contents: read
+      issues: write  # opens the rollback tracking issue
     runs-on: ubuntu-latest
     needs: [failure-detection, execute-rollback]
     if: needs.execute-rollback.outputs.rollback-executed == 'true'

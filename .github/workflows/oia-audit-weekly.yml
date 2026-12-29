@@ -49,6 +49,10 @@ on:
       - 'plugins/ruflo-metaharness/scripts/_harness.mjs'
       - '.github/workflows/oia-audit-weekly.yml'
 
+permissions:
+  contents: read
+  actions: read  # gh run list / gh run download of the prior audit artifact
+
 jobs:
   audit:
     runs-on: ubuntu-latest
