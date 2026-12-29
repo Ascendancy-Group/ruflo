@@ -361,7 +361,7 @@ const adapters = {
 };
 
 function readPrompt(path) {
-  return spawnSync('/bin/cat', [path], { encoding: 'utf8' }).stdout || '';
+  return readFileSync(path, 'utf8');
 }
 
 function runHost(id) {

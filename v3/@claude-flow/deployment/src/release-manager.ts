@@ -118,10 +118,10 @@ export class ReleaseManager {
         const commitMessage = `chore(release): ${result.newVersion}`;
 
         // Stage changes
-        this.execCommand(`git add package.json ${changelogPath}`);
+        this.execGit(['add', 'package.json', changelogPath]);
 
         // Commit
-        this.execCommand(`git commit -m "${commitMessage}"`);
+        this.execGit(['commit', '-m', commitMessage]);
 
         result.commitHash = this.execCommand('git rev-parse HEAD', true).trim();
       }
@@ -130,7 +130,7 @@ export class ReleaseManager {
       if (createTag && !dryRun) {
         result.tag = `${tagPrefix}${result.newVersion}`;
         const tagMessage = `Release ${result.newVersion}`;
-        this.execCommand(`git tag -a ${result.tag} -m "${tagMessage}"`);
+        this.execGit(['tag', '-a', result.tag, '-m', tagMessage]);
       }
 
       result.success = true;
@@ -347,6 +347,17 @@ export class ReleaseManager {
    * Execute command safely with validation
    * Only allows git commands from the allowlist
    */
+  private execGit(args: string[]): string {
+    const output = execFileSync('git', args, {
+      cwd: this.cwd,
+      encoding: 'utf-8',
+      stdio: 'pipe',
+      timeout: 30000,
+      maxBuffer: 10 * 1024 * 1024,
+    });
+    return output;
+  }
+
   private execCommand(cmd: string, returnOutput = false): string {
     // Validate command against allowlist
     validateCommand(cmd);

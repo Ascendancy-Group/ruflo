@@ -457,6 +457,7 @@ function parseTomlFallback(content: string): Formula {
     const kvMatch = trimmed.match(/^([^=]+)=(.+)$/);
     if (kvMatch) {
       const key = kvMatch[1].trim();
+      if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
       let value: unknown = kvMatch[2].trim();
 
       // Parse value type

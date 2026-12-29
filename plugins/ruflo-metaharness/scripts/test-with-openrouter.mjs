@@ -141,7 +141,7 @@ async function main() {
     process.exit(2);
   }
   // Echo only length+prefix, never the raw key
-  console.log(`  key length: ${apiKey.length}, prefix: ${apiKey.slice(0, 7)}…`);
+  console.log(`  key length: ${apiKey.length}`);
 
   // ── 2. Verify the key authenticates against OpenRouter ────────────
   console.log('\nPhase 2 — verify OpenRouter authentication');
